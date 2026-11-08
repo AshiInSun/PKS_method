@@ -1,0 +1,123 @@
+Reading graph...
+Initializing markov chain
+Starting Markov Chain convergence...
+eta estimation parameters: N_swap 49000, C 10, T 500, u 1, alpha 0.04
+burn in...
+defaultdict(<class 'int'>, {2: 1684, 3: 46, 4: 10, 5: 1})
+defaultdict(<class 'int'>, {3: 9077, 2: 28587, 4: 3851, 9: 327, 8: 492, 6: 1066, 5: 1910, 11: 178, 10: 225, 23: 23, 24: 16, 15: 65, 28: 11, 7: 699, 41: 6, 20: 34, 21: 21, 14: 87, 26: 13, 32: 7, 12: 144, 13: 121, 17: 36, 22: 20, 35: 4, 16: 65, 18: 46, 33: 5, 47: 3, 37: 6, 30: 9, 29: 8, 45: 3, 19: 31, 31: 6, 36: 7, 27: 13, 43: 4, 38: 3, 25: 11, 39: 3, 44: 4, 34: 8, 46: 2, 42: 1, 48: 1})
+Burn In : acceptation/refusals by k : 0.03553061224489796
+0.03553061224489796
+measuring sampling gap...
+considering eta 1380...
+eta 1380 accepted (d_eta=0 <= u=1)
+trying eta=eta/2...
+considering eta 690...
+eta 690 refused (d_eta=2 <= u=1), using eta=1380.
+running markov chain and checking convergence...
+test statistic : -1.7708148136090869,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -0.8276438560242488,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.5674357108808927,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.3901646006077817,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -2.5500619121003867,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.5398273553698905,
+ Markov chain is stationnary if test statistic < -2.5827267686844357
+test statistic : -0.9428408144616083,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -0.9672268795650812,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.1150244806779177,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.8578209577889377,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.7774210014176062,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.1319368896148803,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.4058385316489472,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -2.4597389851724505,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.3835380269162816,
+ Markov chain is stationnary if test statistic < -2.582651464797108
+test statistic : -0.8897388667731085,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -2.411068806280412,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -0.7517590995654813,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -0.9741379238480642,
+ Markov chain is stationnary if test statistic < -2.5827267686844357
+test statistic : -0.8576220914312567,
+ Markov chain is stationnary if test statistic < -2.582781026988546
+test statistic : -1.6450542288885392,
+ Markov chain is stationnary if test statistic < -2.582651464797108
+test statistic : -2.416427537543054,
+ Markov chain is stationnary if test statistic < -2.5827051753828
+test statistic : -2.048255502891648,
+ Markov chain is stationnary if test statistic < -2.5826621758871555
+test statistic : -1.896283566398513,
+ Markov chain is stationnary if test statistic < -2.582781026988546
+test statistic : -1.465927317575789,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.4144321098034511,
+ Markov chain is stationnary if test statistic < -2.5826621758871555
+test statistic : -1.2924972993442199,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -0.7335197260544922,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -2.1878448340500665,
+ Markov chain is stationnary if test statistic < -2.5826621758871555
+test statistic : -1.8903637868137817,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.6982596372506047,
+ Markov chain is stationnary if test statistic < -2.5826729024571176
+test statistic : -2.0362109048732706,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.2140787660014662,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.0933543557792391,
+ Markov chain is stationnary if test statistic < -2.582759276344117
+test statistic : -1.3792155839044384,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -1.2607788153102502,
+ Markov chain is stationnary if test statistic < -2.5826300889229112
+test statistic : -3.4424525235438073,
+ Markov chain is stationnary if test statistic < -2.582651464797108
+Convergence : acceptation by k
+(2: 1771), (3: 69), (4: 17), (7: 1), (5: 2), 
+Convergence : refusal by k
+(2: 29806), (4: 3983), (3: 9196), (5: 2121), (9: 366), (6: 1167), (20: 27), (11: 192), (32: 5), (12: 165), (21: 29), (27: 12), (7: 744), (10: 251), (16: 54), (8: 484), (23: 23), (22: 24), (15: 69), (13: 98), (14: 91), (18: 52), (25: 17), (17: 48), (19: 43), (33: 7), (40: 1), (38: 3), (30: 12), (28: 13), (24: 17), (29: 11), (45: 1), (26: 6), (39: 7), (31: 9), (37: 10), (41: 3), (36: 6), (35: 9), (46: 3), (34: 7), (42: 4), (44: 1), (47: 1), (43: 1), (48: 1), 
+eta estimation took 70.85291600227356 seconds
+convergence took 1.682518482208252 seconds
+Writing 50 graph samples...
+  0% (0 of 50) |                         | Elapsed Time: 0:00:00 ETA:  --:--:--
+  4% (2 of 50) |#                        | Elapsed Time: 0:00:00 ETA:   0:00:01
+  8% (4 of 50) |##                       | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 12% (6 of 50) |###                      | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 16% (8 of 50) |####                     | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 20% (10 of 50) |####                    | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 24% (12 of 50) |#####                   | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 28% (14 of 50) |######                  | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 32% (16 of 50) |#######                 | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 36% (18 of 50) |########                | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 40% (20 of 50) |#########               | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 44% (22 of 50) |##########              | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 48% (24 of 50) |###########             | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 52% (26 of 50) |############            | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 56% (28 of 50) |#############           | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 60% (30 of 50) |##############          | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 64% (32 of 50) |###############         | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 68% (34 of 50) |################        | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 72% (36 of 50) |#################       | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 76% (38 of 50) |##################      | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 80% (40 of 50) |###################     | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 84% (42 of 50) |####################    | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 88% (44 of 50) |#####################   | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 92% (46 of 50) |######################  | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 96% (48 of 50) |####################### | Elapsed Time: 0:00:01 ETA:   0:00:00
+100% (50 of 50) |########################| Elapsed Time: 0:00:01 Time:  0:00:01

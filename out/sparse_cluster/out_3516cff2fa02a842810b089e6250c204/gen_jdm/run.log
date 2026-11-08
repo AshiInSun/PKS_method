@@ -1,0 +1,155 @@
+Reading graph...
+Initializing markov chain
+Starting Markov Chain convergence...
+eta estimation parameters: N_swap 321000, C 10, T 500, u 1, alpha 0.04
+burn in...
+defaultdict(<class 'int'>, {2: 2538, 3: 26, 4: 3})
+defaultdict(<class 'int'>, {2: 196233, 3: 58979, 6: 7418, 5: 12487, 17: 364, 4: 24621, 7: 4663, 11: 1200, 18: 248, 14: 560, 9: 2205, 8: 3181, 15: 487, 10: 1529, 19: 222, 12: 965, 16: 398, 26: 90, 13: 707, 48: 13, 20: 168, 23: 138, 24: 104, 29: 67, 25: 82, 53: 4, 22: 139, 32: 48, 60: 11, 35: 41, 34: 34, 31: 64, 58: 13, 39: 29, 46: 18, 38: 21, 27: 61, 67: 6, 21: 187, 54: 13, 37: 30, 28: 57, 86: 3, 93: 2, 36: 34, 50: 15, 33: 46, 55: 11, 52: 9, 47: 26, 81: 4, 56: 12, 49: 15, 42: 15, 113: 5, 57: 6, 41: 26, 90: 4, 30: 39, 137: 1, 96: 1, 43: 11, 183: 1, 40: 17, 68: 7, 85: 3, 74: 7, 73: 1, 45: 23, 62: 4, 51: 11, 75: 7, 132: 2, 65: 8, 78: 3, 79: 2, 44: 13, 72: 2, 309: 1, 59: 9, 84: 4, 163: 1, 216: 1, 104: 4, 122: 1, 70: 7, 66: 5, 69: 6, 102: 2, 88: 1, 63: 7, 101: 1, 143: 3, 129: 2, 149: 1, 100: 4, 121: 2, 64: 5, 116: 1, 154: 2, 311: 1, 240: 1, 156: 1, 71: 3, 233: 1, 80: 5, 184: 2, 83: 2, 76: 3, 178: 1, 111: 3, 61: 2, 103: 2, 82: 1, 106: 1, 114: 1, 77: 3, 135: 1, 264: 1, 124: 1, 128: 1, 91: 1, 181: 1, 95: 1, 246: 1, 295: 1, 204: 1, 168: 1, 105: 1, 229: 1, 144: 1, 203: 1, 131: 1, 139: 1, 241: 1, 142: 3, 236: 1, 207: 1, 98: 1, 99: 1, 109: 1, 89: 1, 94: 1, 153: 1})
+Burn In : acceptation/refusals by k : 0.007996884735202492
+0.007996884735202492
+measuring sampling gap...
+considering eta 40141...
+eta 40141 accepted (d_eta=1 <= u=1)
+trying eta=eta/2...
+considering eta 20070...
+eta 20070 accepted (d_eta=1 <= u=1)
+trying eta=eta/2...
+considering eta 10035...
+eta 10035 refused (d_eta=10 <= u=1), using eta=20070.
+running markov chain and checking convergence...
+test statistic : -0.7524989395939463,
+ Markov chain is stationnary if test statistic < -2.568842227643049
+test statistic : -1.2988081990310874,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.6912537141848559,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.1262287354509655,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.409829247843444,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.5810684712885825,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.43521301371738236,
+ Markov chain is stationnary if test statistic < -2.5688420235375657
+test statistic : -2.321062535801983,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.822411460967681,
+ Markov chain is stationnary if test statistic < -2.5688427893528587
+test statistic : -1.1279417068885724,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.179667927553969,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.112929417513085,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : 0.2062193080711343,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.38224845266496454,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.6215239336826828,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.0987695414431693,
+ Markov chain is stationnary if test statistic < -2.5688419215153244
+test statistic : -0.49190723240161566,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.5722109634224417,
+ Markov chain is stationnary if test statistic < -2.568841870511826
+test statistic : -2.017147262409542,
+ Markov chain is stationnary if test statistic < -2.5688427382628745
+test statistic : -1.0812600479547854,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -2.032002299553375,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.2941244680225386,
+ Markov chain is stationnary if test statistic < -2.5688425339538647
+test statistic : -1.3801645596917362,
+ Markov chain is stationnary if test statistic < -2.5688420235375657
+test statistic : -0.9098413509851008,
+ Markov chain is stationnary if test statistic < -2.568841972523904
+test statistic : -1.4017563837934277,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.5334843834677094,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.6524400096972442,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.573030050702164,
+ Markov chain is stationnary if test statistic < -2.568841870511826
+test statistic : -0.13277001601431254,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -1.2033379266337179,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.9753001572279255,
+ Markov chain is stationnary if test statistic < -2.5688430448792086
+test statistic : -2.2700836165580633,
+ Markov chain is stationnary if test statistic < -2.5688421255801384
+test statistic : -1.8089070844971709,
+ Markov chain is stationnary if test statistic < -2.5688419215153244
+test statistic : -0.5667884450832532,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : 0.045084926054208566,
+ Markov chain is stationnary if test statistic < -2.5688420235375657
+test statistic : -1.2815977169215715,
+ Markov chain is stationnary if test statistic < -2.568841819513408
+test statistic : -0.8212705383370323,
+ Markov chain is stationnary if test statistic < -2.5688424828893406
+test statistic : -1.9243919921528803,
+ Markov chain is stationnary if test statistic < -2.5688419215153244
+test statistic : -2.715695913568321,
+ Markov chain is stationnary if test statistic < -2.568841870511826
+Convergence : acceptation by k
+(2: 6113), (3: 98), (4: 3), 
+Convergence : refusal by k
+(5: 31345), (3: 143359), (2: 477983), (9: 5334), (10: 3825), (6: 17628), (19: 589), (4: 60721), (7: 11271), (14: 1450), (16: 958), (8: 7538), (32: 129), (25: 232), (18: 703), (13: 1752), (12: 2203), (15: 1135), (11: 3022), (43: 38), (27: 195), (68: 11), (31: 113), (20: 538), (50: 40), (35: 87), (22: 354), (33: 127), (21: 382), (17: 776), (28: 156), (87: 5), (38: 85), (24: 232), (46: 35), (37: 61), (55: 20), (36: 85), (26: 234), (113: 6), (40: 64), (48: 40), (49: 36), (23: 310), (29: 131), (51: 37), (56: 20), (214: 1), (39: 69), (61: 19), (41: 50), (30: 122), (65: 17), (90: 5), (44: 43), (34: 91), (54: 32), (88: 4), (66: 17), (100: 5), (53: 24), (42: 49), (75: 8), (81: 7), (45: 47), (93: 7), (79: 10), (59: 20), (231: 1), (60: 19), (121: 5), (69: 9), (106: 3), (85: 9), (241: 1), (52: 26), (110: 3), (67: 8), (47: 38), (144: 4), (109: 3), (139: 4), (179: 1), (62: 13), (84: 9), (71: 7), (72: 12), (243: 1), (259: 1), (78: 10), (58: 16), (222: 2), (288: 1), (136: 1), (97: 2), (101: 3), (92: 3), (180: 2), (73: 7), (153: 1), (120: 3), (125: 2), (70: 12), (63: 15), (95: 5), (208: 1), (193: 1), (148: 2), (134: 1), (74: 8), (122: 2), (290: 1), (114: 4), (154: 1), (105: 5), (167: 1), (170: 1), (64: 8), (82: 12), (111: 4), (80: 6), (126: 2), (115: 3), (146: 2), (135: 2), (155: 1), (235: 1), (83: 5), (161: 2), (160: 1), (57: 15), (190: 1), (172: 1), (181: 2), (86: 3), (104: 2), (91: 6), (149: 1), (187: 1), (162: 1), (173: 1), (188: 1), (163: 1), (76: 6), (141: 2), (96: 2), (147: 2), (242: 1), (108: 3), (77: 11), (112: 3), (119: 2), (218: 1), (89: 5), (131: 1), (201: 1), (168: 1), (223: 1), (164: 1), (117: 4), (107: 4), (176: 1), (182: 3), (212: 1), (103: 3), (138: 2), (94: 3), (232: 1), (116: 2), (278: 1), (221: 2), (145: 1), (158: 1), (258: 1), (98: 3), (224: 2), (185: 1), (207: 1), (307: 1), (140: 1), (137: 2), (152: 1), (283: 1), (130: 1), (99: 2), (200: 1), (127: 1), (199: 1), (132: 1), (249: 1), (102: 1), (124: 1), (169: 1), (287: 1), (159: 1), 
+eta estimation took 1842.4015982151031 seconds
+convergence took 29.180493354797363 seconds
+Writing 50 graph samples...
+  0% (0 of 50) |                         | Elapsed Time: 0:00:00 ETA:  --:--:--
+  2% (1 of 50) |                         | Elapsed Time: 0:00:00 ETA:   0:00:22
+  4% (2 of 50) |#                        | Elapsed Time: 0:00:00 ETA:   0:00:21
+  6% (3 of 50) |#                        | Elapsed Time: 0:00:01 ETA:   0:00:21
+  8% (4 of 50) |##                       | Elapsed Time: 0:00:01 ETA:   0:00:21
+ 10% (5 of 50) |##                       | Elapsed Time: 0:00:02 ETA:   0:00:20
+ 12% (6 of 50) |###                      | Elapsed Time: 0:00:02 ETA:   0:00:20
+ 14% (7 of 50) |###                      | Elapsed Time: 0:00:03 ETA:   0:00:19
+ 16% (8 of 50) |####                     | Elapsed Time: 0:00:03 ETA:   0:00:19
+ 18% (9 of 50) |####                     | Elapsed Time: 0:00:04 ETA:   0:00:18
+ 20% (10 of 50) |####                    | Elapsed Time: 0:00:04 ETA:   0:00:18
+ 22% (11 of 50) |#####                   | Elapsed Time: 0:00:05 ETA:   0:00:17
+ 24% (12 of 50) |#####                   | Elapsed Time: 0:00:05 ETA:   0:00:17
+ 26% (13 of 50) |######                  | Elapsed Time: 0:00:05 ETA:   0:00:16
+ 28% (14 of 50) |######                  | Elapsed Time: 0:00:06 ETA:   0:00:16
+ 30% (15 of 50) |#######                 | Elapsed Time: 0:00:06 ETA:   0:00:16
+ 32% (16 of 50) |#######                 | Elapsed Time: 0:00:07 ETA:   0:00:15
+ 34% (17 of 50) |########                | Elapsed Time: 0:00:07 ETA:   0:00:15
+ 36% (18 of 50) |########                | Elapsed Time: 0:00:08 ETA:   0:00:14
+ 38% (19 of 50) |#########               | Elapsed Time: 0:00:08 ETA:   0:00:14
+ 40% (20 of 50) |#########               | Elapsed Time: 0:00:09 ETA:   0:00:13
+ 42% (21 of 50) |##########              | Elapsed Time: 0:00:09 ETA:   0:00:13
+ 44% (22 of 50) |##########              | Elapsed Time: 0:00:10 ETA:   0:00:12
+ 46% (23 of 50) |###########             | Elapsed Time: 0:00:10 ETA:   0:00:12
+ 48% (24 of 50) |###########             | Elapsed Time: 0:00:10 ETA:   0:00:11
+ 50% (25 of 50) |############            | Elapsed Time: 0:00:11 ETA:   0:00:11
+ 52% (26 of 50) |############            | Elapsed Time: 0:00:11 ETA:   0:00:10
+ 54% (27 of 50) |############            | Elapsed Time: 0:00:12 ETA:   0:00:10
+ 56% (28 of 50) |#############           | Elapsed Time: 0:00:12 ETA:   0:00:10
+ 58% (29 of 50) |#############           | Elapsed Time: 0:00:13 ETA:   0:00:09
+ 60% (30 of 50) |##############          | Elapsed Time: 0:00:13 ETA:   0:00:09
+ 62% (31 of 50) |##############          | Elapsed Time: 0:00:14 ETA:   0:00:08
+ 64% (32 of 50) |###############         | Elapsed Time: 0:00:14 ETA:   0:00:08
+ 66% (33 of 50) |###############         | Elapsed Time: 0:00:15 ETA:   0:00:07
+ 68% (34 of 50) |################        | Elapsed Time: 0:00:15 ETA:   0:00:07
+ 70% (35 of 50) |################        | Elapsed Time: 0:00:16 ETA:   0:00:06
+ 72% (36 of 50) |#################       | Elapsed Time: 0:00:16 ETA:   0:00:06
+ 74% (37 of 50) |#################       | Elapsed Time: 0:00:16 ETA:   0:00:05
+ 76% (38 of 50) |##################      | Elapsed Time: 0:00:17 ETA:   0:00:05
+ 78% (39 of 50) |##################      | Elapsed Time: 0:00:17 ETA:   0:00:05
+ 80% (40 of 50) |###################     | Elapsed Time: 0:00:18 ETA:   0:00:04
+ 82% (41 of 50) |###################     | Elapsed Time: 0:00:18 ETA:   0:00:04
+ 84% (42 of 50) |####################    | Elapsed Time: 0:00:19 ETA:   0:00:03
+ 86% (43 of 50) |####################    | Elapsed Time: 0:00:19 ETA:   0:00:03
+ 88% (44 of 50) |#####################   | Elapsed Time: 0:00:20 ETA:   0:00:02
+ 90% (45 of 50) |#####################   | Elapsed Time: 0:00:20 ETA:   0:00:02
+ 92% (46 of 50) |######################  | Elapsed Time: 0:00:21 ETA:   0:00:01
+ 94% (47 of 50) |######################  | Elapsed Time: 0:00:21 ETA:   0:00:01
+ 96% (48 of 50) |####################### | Elapsed Time: 0:00:21 ETA:   0:00:00
+ 98% (49 of 50) |####################### | Elapsed Time: 0:00:22 ETA:   0:00:00
+100% (50 of 50) |########################| Elapsed Time: 0:00:22 Time:  0:00:22

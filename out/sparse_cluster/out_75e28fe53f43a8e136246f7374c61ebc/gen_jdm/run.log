@@ -1,0 +1,76 @@
+Reading graph...
+Initializing markov chain
+Starting Markov Chain convergence...
+eta estimation parameters: N_swap 32000, C 10, T 500, u 1, alpha 0.04
+burn in...
+defaultdict(<class 'int'>, {2: 238, 3: 3})
+defaultdict(<class 'int'>, {2: 19583, 4: 2503, 11: 122, 3: 5853, 6: 713, 5: 1307, 19: 30, 8: 304, 7: 431, 27: 5, 18: 30, 15: 41, 9: 230, 16: 50, 17: 38, 30: 8, 10: 152, 13: 73, 24: 12, 23: 12, 12: 105, 29: 6, 14: 62, 20: 24, 22: 18, 26: 9, 25: 11, 21: 17, 31: 5, 28: 5})
+Burn In : acceptation/refusals by k : 0.00753125
+0.00753125
+measuring sampling gap...
+considering eta 4249...
+eta 4249 accepted (d_eta=1 <= u=1)
+trying eta=eta/2...
+considering eta 2124...
+eta 2124 accepted (d_eta=0 <= u=1)
+trying eta=eta/2...
+considering eta 1062...
+eta 1062 refused (d_eta=3 <= u=1), using eta=2124.
+running markov chain and checking convergence...
+test statistic : -0.5062586063477442,
+ Markov chain is stationnary if test statistic < -2.577469878570098
+test statistic : -1.388385759622351,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -1.942211408508725,
+ Markov chain is stationnary if test statistic < -2.5775613713988355
+test statistic : -2.18306053100782,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -1.2537317997806368,
+ Markov chain is stationnary if test statistic < -2.577510836804216
+test statistic : -2.012926636913043,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -2.342898564787139,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -1.704313237758523,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -1.164898605088987,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -1.6567713973230211,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -2.234323706999965,
+ Markov chain is stationnary if test statistic < -2.5774608237036682
+test statistic : -2.6972371604816665,
+ Markov chain is stationnary if test statistic < -2.5775062687312396
+Convergence : acceptation by k
+(2: 189), (3: 2), 
+Convergence : refusal by k
+(2: 15601), (4: 1967), (6: 575), (3: 4624), (12: 81), (7: 367), (8: 255), (5: 1061), (10: 123), (9: 195), (15: 29), (21: 20), (14: 54), (17: 27), (22: 10), (13: 60), (16: 37), (25: 7), (11: 102), (18: 25), (19: 17), (23: 12), (20: 15), (28: 8), (24: 10), (26: 8), (27: 2), (30: 3), (29: 2), 
+eta estimation took 197.48324990272522 seconds
+convergence took 0.8240096569061279 seconds
+Writing 50 graph samples...
+  0% (0 of 50) |                         | Elapsed Time: 0:00:00 ETA:  --:--:--
+  4% (2 of 50) |#                        | Elapsed Time: 0:00:00 ETA:   0:00:02
+  8% (4 of 50) |##                       | Elapsed Time: 0:00:00 ETA:   0:00:02
+ 12% (6 of 50) |###                      | Elapsed Time: 0:00:00 ETA:   0:00:02
+ 16% (8 of 50) |####                     | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 20% (10 of 50) |####                    | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 24% (12 of 50) |#####                   | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 28% (14 of 50) |######                  | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 32% (16 of 50) |#######                 | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 36% (18 of 50) |########                | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 40% (20 of 50) |#########               | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 44% (22 of 50) |##########              | Elapsed Time: 0:00:01 ETA:   0:00:01
+ 48% (24 of 50) |###########             | Elapsed Time: 0:00:01 ETA:   0:00:01
+ 52% (26 of 50) |############            | Elapsed Time: 0:00:01 ETA:   0:00:01
+ 56% (28 of 50) |#############           | Elapsed Time: 0:00:01 ETA:   0:00:01
+ 60% (30 of 50) |##############          | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 64% (32 of 50) |###############         | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 68% (34 of 50) |################        | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 72% (36 of 50) |#################       | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 76% (38 of 50) |##################      | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 80% (40 of 50) |###################     | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 84% (42 of 50) |####################    | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 88% (44 of 50) |#####################   | Elapsed Time: 0:00:02 ETA:   0:00:00
+ 92% (46 of 50) |######################  | Elapsed Time: 0:00:02 ETA:   0:00:00
+ 96% (48 of 50) |####################### | Elapsed Time: 0:00:02 ETA:   0:00:00
+100% (50 of 50) |########################| Elapsed Time: 0:00:02 Time:  0:00:02
