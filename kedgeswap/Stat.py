@@ -6,17 +6,13 @@
 #
 #    You should have received a copy of the GNU General Public License along with K-edge-swap. If not, see <https://www.gnu.org/licenses/>.
 import math
-import os
 import time
 import scipy
-import argparse
 import numpy as np
 import copy
 
 from scipy.stats import kstest
 from arch.unitroot import DFGLS
-from kedgeswap.Graph import Graph
-from progressbar import ProgressBar
 from joblib import Parallel, delayed
 from kedgeswap.MarkovChain import MarkovChain
 
@@ -66,14 +62,12 @@ class Stat():
             verbose=self.mc.verbose,
             keep_record=False,
             log_dir=None,
-            use_fixed_threechains=self.mc.use_fixed_threechains,
             use_fixed_triangle_range=self.mc.use_fixed_triangle_range,
             triangle_buffer=triangle_buffer,
-            old_count=self.mc.old_count,
-            use_fixed_tclosedpath=self.mc.use_fixed_tclosedpath,
+            use_3P=self.mc.use_3P,
             use_squares=self.mc.use_squares,
-            use_fixed_f3cc_range=self.mc.use_fixed_f3cc_range,
-            f3cc_buffer=self.mc.f3cc_buffer,
+            use_3P_range=self.mc.use_3P_range,
+            threeP_buffer=self.mc.threeP_buffer,
             use_wl_coloring=self.mc.use_wl_coloring
         )
 
@@ -121,9 +115,9 @@ class Stat():
         N_swap = 5 * self.mc.graph.M # burn in
         burn_in = MarkovChain(graph, N_swap, gamma, use_jd=self.mc.use_jd, use_triangles=self.mc.use_triangles, use_fixed_triangle=self.mc.use_fixed_triangle,
                               use_assortativity=self.mc.use_assortativity, use_mutualdiades=self.mc.use_mutualdiades, 
-                              verbose=self.mc.verbose, keep_record=False, log_dir=None, use_fixed_threechains=self.mc.use_fixed_threechains,
-                              use_fixed_triangle_range=self.mc.use_fixed_triangle_range, old_count=self.mc.old_count,
-                              use_fixed_tclosedpath=self.mc.use_fixed_tclosedpath, use_squares=self.mc.use_squares,
+                              verbose=self.mc.verbose, keep_record=False, log_dir=None,
+                              use_fixed_triangle_range=self.mc.use_fixed_triangle_range,
+                              use_3P=self.mc.use_3P, use_squares=self.mc.use_squares, use_3P_range=self.mc.use_3P_range,
                               use_wl_coloring=self.mc.use_wl_coloring)
         burn_in.run()
         
@@ -276,14 +270,14 @@ class Stat():
         burn_in = MarkovChain(graph, N_swap, gamma, use_jd=self.mc.use_jd, use_triangles=self.mc.use_triangles, use_fixed_triangle=self.mc.use_fixed_triangle,
                               use_assortativity=self.mc.use_assortativity,
                               use_mutualdiades=self.mc.use_mutualdiades,
-                              verbose=self.mc.verbose, keep_record=False, log_dir=None, use_fixed_threechains=self.mc.use_fixed_threechains,
-                              use_fixed_triangle_range=self.mc.use_fixed_triangle_range, old_count=self.mc.old_count,
-                              use_fixed_tclosedpath=self.mc.use_fixed_tclosedpath, use_squares=self.mc.use_squares,
-                              use_fixed_f3cc_range=self.mc.use_fixed_f3cc_range, use_wl_coloring=self.mc.use_wl_coloring)
+                              verbose=self.mc.verbose, keep_record=False, log_dir=None,
+                              use_fixed_triangle_range=self.mc.use_fixed_triangle_range,
+                              use_3P=self.mc.use_3P, use_squares=self.mc.use_squares,
+                              use_3P_range=self.mc.use_3P_range, use_wl_coloring=self.mc.use_wl_coloring)
         burn_in.run()
         #we need to make the buffer of triangle consistant with the graph.
         self.mc.buffer_triangle = burn_in.buffer_triangle
-        self.mc.f3cc_buffer = burn_in.f3cc_buffer
+        self.mc.threeP_buffer = burn_in.threeP_buffer
 
         # estimate the acceptation rate of the markov chain
         burn_in_rate = burn_in.accept_rate / (burn_in.accept_rate + burn_in.refusal_rate)
@@ -327,19 +321,19 @@ class Stat():
                     mc.append(MarkovChain(copy.deepcopy(burn_in.graph), N_swap, gamma, use_jd=self.mc.use_jd,
                             use_triangles=self.mc.use_triangles, use_fixed_triangle=self.mc.use_fixed_triangle, use_assortativity=self.mc.use_assortativity,
                             use_mutualdiades=self.mc.use_mutualdiades,
-                            verbose=self.mc.verbose, keep_record=False, log_dir=None, use_fixed_threechains=self.mc.use_fixed_threechains,
-                            use_fixed_triangle_range=self.mc.use_fixed_triangle_range, triangle_buffer=burn_in.buffer_triangle, old_count=self.mc.old_count,
-                            use_fixed_tclosedpath=self.mc.use_fixed_tclosedpath, use_squares=self.mc.use_squares,
-                            use_fixed_f3cc_range=self.mc.use_fixed_f3cc_range, f3cc_buffer=burn_in.f3cc_buffer,
+                            verbose=self.mc.verbose, keep_record=False, log_dir=None,
+                            use_fixed_triangle_range=self.mc.use_fixed_triangle_range, triangle_buffer=burn_in.buffer_triangle,
+                            use_3P=self.mc.use_3P, use_squares=self.mc.use_squares,
+                            use_3P_range=self.mc.use_3P_range, threeP_buffer=burn_in.threeP_buffer,
                                           use_wl_coloring=self.mc.use_wl_coloring))
                 else:
                     mc[c] = MarkovChain(copy.deepcopy(burn_in.graph), N_swap, gamma, use_jd=self.mc.use_jd,
                             use_triangles=self.mc.use_triangles,use_fixed_triangle=self.mc.use_fixed_triangle, use_assortativity=self.mc.use_assortativity,
                             use_mutualdiades=self.mc.use_mutualdiades,
-                            verbose=self.mc.verbose, keep_record=False, log_dir=None, use_fixed_threechains=self.mc.use_fixed_threechains,
-                            use_fixed_triangle_range=self.mc.use_fixed_triangle_range, triangle_buffer=burn_in.buffer_triangle, old_count=self.mc.old_count,
-                            use_fixed_tclosedpath=self.mc.use_fixed_tclosedpath, use_squares=self.mc.use_squares,
-                            use_fixed_f3cc_range=self.mc.use_fixed_f3cc_range, f3cc_buffer=burn_in.f3cc_buffer,
+                            verbose=self.mc.verbose, keep_record=False, log_dir=None,
+                            use_fixed_triangle_range=self.mc.use_fixed_triangle_range, triangle_buffer=burn_in.buffer_triangle,
+                            use_3P=self.mc.use_3P, use_squares=self.mc.use_squares,
+                            use_3P_range=self.mc.use_3P_range, threeP_buffer=burn_in.threeP_buffer,
                                         use_wl_coloring=self.mc.use_wl_coloring)
 
 
@@ -359,94 +353,6 @@ class Stat():
 
             # check if eta value is accepted - if a most u chains show no correlation 
             # on the S_T timeserie with lag 1, the value of eta is considered valid.
-            if self.acf_stability:
-                print("ACF stability...")
-                acf_history.append(current_acf)
-
-                if len(acf_history) >= acf_window_size:
-
-                    window = np.array(
-                        acf_history[-acf_window_size:]
-                    )
-
-                    mean_window = np.mean(window)
-                    std_window = np.std(window)
-
-                    # --------------------------------------------------
-                    # coefficient of variation
-                    # --------------------------------------------------
-
-                    cv = std_window / (
-                            abs(mean_window) + 1e-12
-                    )
-
-                    # --------------------------------------------------
-                    # local linear trend
-                    # --------------------------------------------------
-
-                    slope = np.polyfit(
-                        range(len(window)),
-                        window,
-                        1
-                    )[0]
-
-                    # normalize slope by local noise level
-                    relative_slope = abs(slope) / (
-                            std_window + 1e-12
-                    )
-
-                    stable = (
-                            cv < cv_threshold and
-                            relative_slope < slope_threshold
-                    )
-
-                    if self.verbose:
-                        print(
-                            '  ACF plateau check:'
-                        )
-
-                        print(
-                            f'    window={window}'
-                        )
-
-                        print(
-                            f'    mean={mean_window:.6f}'
-                        )
-
-                        print(
-                            f'    std={std_window:.6f}'
-                        )
-
-                        print(
-                            f'    cv={cv:.6f} '
-                            f'(threshold={cv_threshold})'
-                        )
-
-                        print(
-                            f'    slope={slope:.6f}'
-                        )
-                        print(
-                            f'    relative_slope='
-                            f'{relative_slope:.6f} '
-                            f'(threshold={slope_threshold})'
-                        )
-                        print(
-                            f'    stable={stable}'
-                        )
-
-                    # --------------------------------------------------
-                    # plateau detected
-                    # --------------------------------------------------
-
-                    if stable:
-
-                        tuned = True
-
-                        if self.verbose:
-                            print(
-                                f'eta={eta} accepted '
-                                f'via adaptive ACF plateau detection'
-                            )
             if not tuned:
                 if d_eta <= u:
                     if self.verbose:
@@ -482,11 +388,6 @@ class Stat():
         return eta
 
     def run_dfgls(self, output):
-        """
-            Si aucun sampling gap eta n'est spécifié, estime l'IAT via la méthode
-            de Sokal. Lance ensuite la chaîne de Markov par blocs de eta pas et
-            vérifie la convergence via le test DFGLS.
-        """
 
         # Get sampling gap value
         if self.eta is None:
@@ -538,179 +439,3 @@ class Stat():
         conv_time = t1 - t0
         print(f'eta estimation took {eta_time} seconds')
         print(f'convergence took {conv_time} seconds')
-
-
-
-
-
-
-    def estimate_iat_sokal(self, S_T, C=10):
-        """
-        Estime le temps d'autocorrélation intégré (IAT, τ) d'une série temporelle
-        selon la méthode de fenêtrage de Sokal (1997) / Madras & Sokal (1988).
-
-        La méthode :
-        1. Calcule la fonction d'autocorrélation normalisée ρ(k)
-        2. Somme ρ(k) jusqu'à la fenêtre M, définie comme
-           le plus petit M tel que M >= C * τ_hat(M)
-           (critère de Sokal, C ~ 5 recommandé)
-
-        Paramètres
-        ----------
-        S_T : list ou np.array
-            Série temporelle des valeurs (assortativity, nb triangles, etc.)
-        C : float
-            Constante de fenêtrage de Sokal (défaut : 5)
-
-        Retourne
-        --------
-        tau : float
-            Estimation du temps d'autocorrélation intégré.
-            Si la série est trop courte pour satisfaire le critère,
-            retourne None pour signaler qu'il faut plus de données.
-        """
-        S = np.array(S_T, dtype=float)
-        N = len(S)
-
-        # Centrage
-        S -= np.mean(S)
-
-        # Calcul de l'ACF via FFT (plus efficace que la sommation directe)
-        # on zero-pad à 2N pour éviter les effets circulaires
-        f = np.fft.rfft(S, n=2 * N)
-        acf_raw = np.fft.irfft(f * np.conj(f))[:N]
-
-        # Normalisation par rho(0) pour obtenir rho(k) in [-1, 1]
-        acf = acf_raw / acf_raw[0]
-
-        # Sommation avec fenêtrage de Sokal :
-        # on accumule tau_hat(M) = 1 + 2*sum_{k=1}^{M} rho(k)
-        # et on s'arrête au premier M où M >= C * tau_hat(M)
-        tau_hat = 1.0
-        for M in range(1, N):
-            tau_hat += 2.0 * acf[M]
-
-            # critère de Sokal
-            if M >= C * tau_hat:
-                return tau_hat  # bonne estimation
-
-        # Si on arrive ici, la série est trop courte
-        return None
-
-    def estimate_iat(self, graph, gamma, C=10, max_batches=20):
-        """
-        Estime le temps d'autocorrélation intégré (IAT, τ) après le burn-in,
-        en accumulant des batches de swaps jusqu'à ce que la série soit assez
-        longue pour satisfaire le critère de fenêtrage de Sokal (M >= C * τ).
-
-        La taille des batches est déterminée par le taux d'acceptation du
-        burn-in : batch_size = ceil(1 / burn_in_rate * m)
-
-        Paramètres
-        ----------
-        graph : Graph
-            Le graphe sur lequel estimer l'IAT
-        gamma : int
-            Paramètre de la distribution de k
-        C : float
-            Constante de fenêtrage de Sokal. Défaut : 5
-        max_batches : int
-            Nombre maximum de batches avant d'abandonner. Défaut : 20
-
-        Retourne
-        --------
-        tau : float
-            Estimation de l'IAT.
-        """
-        m = graph.M
-        S_T = []
-
-        # Burn-in
-        print('Burn-in...')
-        N_burnin = 1000 * m
-        burn_in = MarkovChain(
-            graph, N_burnin, gamma,
-            use_jd=self.mc.use_jd,
-            use_triangles=self.mc.use_triangles,
-            use_fixed_triangle=self.mc.use_fixed_triangle,
-            use_assortativity=self.mc.use_assortativity,
-            use_mutualdiades=self.mc.use_mutualdiades,
-            verbose=self.mc.verbose,
-            keep_record=False,
-            log_dir=None,
-            use_fixed_threechains=self.mc.use_fixed_threechains,
-            use_fixed_triangle_range=self.mc.use_fixed_triangle_range,
-            old_count=self.mc.old_count,
-            use_fixed_tclosedpath=self.mc.use_fixed_tclosedpath,
-            use_fixed_f3cc_range=self.mc.use_fixed_f3cc_range,
-            use_wl_coloring=self.mc.use_wl_coloring
-        )
-        burn_in.run()
-        self.mc.buffer_triangle = burn_in.buffer_triangle
-        self.mc.f3cc_buffer = burn_in.f3cc_buffer
-
-        # taille de batch adaptative selon le taux d'acceptation du burn-in
-        burn_in_rate = burn_in.accept_rate / (burn_in.accept_rate + burn_in.refusal_rate)
-        batch_size = math.ceil(1 / burn_in_rate * m)
-        print(f'Taux d\'acceptation burn-in : {burn_in_rate:.3f} → batch_size = {batch_size}')
-
-        # chaîne unique qui continue depuis l'état post burn-in
-        mc_iat = MarkovChain(
-            burn_in.graph,
-            0, gamma,
-            use_jd=self.mc.use_jd,
-            use_triangles=self.mc.use_triangles,
-            use_fixed_triangle=self.mc.use_fixed_triangle,
-            use_assortativity=self.mc.use_assortativity,
-            use_mutualdiades=self.mc.use_mutualdiades,
-            verbose=self.mc.verbose,
-            keep_record=False,
-            log_dir=None,
-            use_fixed_threechains=self.mc.use_fixed_threechains,
-            use_fixed_triangle_range=self.mc.use_fixed_triangle_range,
-            triangle_buffer=burn_in.buffer_triangle,
-            f3cc_buffer=burn_in.f3cc_buffer,
-            old_count=self.mc.old_count,
-            use_fixed_tclosedpath=self.mc.use_fixed_tclosedpath,
-            use_fixed_f3cc_range=self.mc.use_fixed_f3cc_range,
-            use_wl_coloring=self.mc.use_wl_coloring
-        )
-
-        # boucle d'accumulation
-        for batch_idx in range(max_batches):
-
-
-            thin = max(1, math.ceil(1 / burn_in_rate)) * 2
-            effective_batch = batch_size * thin
-            print(f'Batch {batch_idx + 1}/{max_batches} ({effective_batch} swaps) with thinning {thin}...')
-
-            window = mc_iat.run(effective_batch)
-
-            # ton échantillonnage
-            window_echantillone = window[::thin]
-            S_T.extend(window_echantillone)
-
-            print(f'  Série accumulée : {len(S_T)} valeurs')
-
-            tau = self.estimate_iat_sokal(S_T, C=C)
-
-            if tau is not None:
-                print(f'  τ estimé : {tau:.1f} — critère satisfait après {batch_idx + 1} batch(es)')
-                print(f'  τ pris : {tau*thin*10:.1f} — critère satisfait après {batch_idx + 1} batch(es)')
-                self.mc.buffer_triangle = mc_iat.buffer_triangle
-                self.mc.f3cc_buffer = mc_iat.f3cc_buffer
-                return 10 * thin * tau
-            else:
-                print(f'  Série trop courte, batch supplémentaire nécessaire')
-
-        # fallback si max_batches atteint
-        tau_fallback = self.estimate_iat_sokal(S_T, C=1)
-        if tau_fallback is None:
-            # estimation brute sans fenêtrage
-            tau_fallback = len(S_T) / 2
-            print(f'Warning : estimation de secours τ = {tau_fallback:.1f}')
-        else:
-            print(f'Warning : max_batches atteint. Meilleure estimation de τ : {tau_fallback:.1f}')
-        self.mc.buffer_triangle = mc_iat.buffer_triangle
-        self.mc.f3cc_buffer = mc_iat.f3cc_buffer
-        return 10 * tau_fallback

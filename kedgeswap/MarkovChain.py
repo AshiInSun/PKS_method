@@ -12,15 +12,10 @@
 import os
 import gzip
 import copy
-import argparse
 import numpy as np
 from scipy.stats.sampling import DiscreteAliasUrn
-from networkx.classes import neighbors
-from numpy.f2py.auxfuncs import throw_error
-import networkx as nx
 
 from kedgeswap.Graph import Graph
-from progressbar import ProgressBar
 from collections import defaultdict
 from itertools import combinations
 
@@ -39,15 +34,14 @@ def _canonical_square(u, v, x, w):
     return min(forward, backward)
 
 class MarkovChain:
-    """ make swaps """
 
     def __init__(self, graph, N_swap = 0, gamma=0,
                  use_jd=False, use_fixed_triangle=False, use_triangles=False,
                  use_assortativity=False, use_mutualdiades=False,
                  verbose=False, keep_record=False, log_dir = None, debug=False,
-                 use_fixed_threechains=False, use_fixed_triangle_range=0,
-                 triangle_buffer=0, old_count=False, use_fixed_tclosedpath=False,
-                 use_squares=False, f3cc_buffer = 0, use_fixed_f3cc_range = 0,
+                 use_fixed_triangle_range=0,
+                 triangle_buffer=0, use_3P=False,
+                 use_squares=False, threeP_buffer = 0, use_3P_range = 0,
                  use_wl_coloring = -1
                  ):
         """
@@ -76,8 +70,6 @@ class MarkovChain:
                 list of possible values of k
             k_distrib: list(float)
                 probabilities of picking each k (not normalized yet)
-            use_jd: bool
-                if True, edge swaps will keep the joint degree matrix fixed
             use_triangles: bool
                 if True, follow convergence by following the number of triangles
             use_assortativity: bool
@@ -102,6 +94,27 @@ class MarkovChain:
                 if keep_record is enabled, log_dir specifies a folder in which to write the graphs
             debug: bool
                 if enabled, adds check and log output. Used for debugging purposes only.
+            use_jd: bool
+                if True, edge swaps will keep the joint degree matrix fixed
+            use_fixed_triangle: bool
+                if True, edge swaps will keep the number of triangles fixed
+            use_fixed_triangle_range: int
+                if higher than 0, use_fixed_triangle is True. Edge swaps will keep the number of triangles between the number of triangles of the original graph +- the value of this variable.
+            triangle_buffer: int
+                keep the track of the range
+            old_count: bool
+                if True, the counting of triangle is slower
+            use_3P: bool
+                if True, edge swaps will keep the number of paths of length 3 fixed
+            use_3P_range: int
+                if higher than 0, use_3P is true. Edge Swaps will keep the number of path of length 3 of graphs generated between the number of the original graph +- the value of this variable.
+            threeP_buffer: int
+                keep the track of the range
+            use_squares: bool
+                if True, follow convergence by following the number of squares
+            use_wl_coloring: int
+                if True, edge swaps will follow the NeSt model.
+
         """
         self.color_keys = None
         self.graph = graph
@@ -113,49 +126,35 @@ class MarkovChain:
         self.k_distrib = np.array([1/(k**self.gamma) for k in self.possible_ks])
         self.normalized_k_distrib = self.k_distrib/np.sum(self.k_distrib)
         self.force_k = False
-        urng = np.random.default_rng()
         self.distrib = True
         if len(self.normalized_k_distrib) == 0:
-            distrib = False
             self.rng = None
         else:
             self.rng = DiscreteAliasUrn(self.normalized_k_distrib, domain=(2, graph.M+1))
 
-        # assortativity
+        # statistic of convergence
         self.assortativity = 0
         self.D = 0 # assortativity denominator - does not depend on links
-        
-        # triangles
         self.edges2triangles = defaultdict(list)
         self.triangles2edges = defaultdict(list)
         self.initial_trianglenumber = 0
-        self.old_count = old_count
-
-        # square
         self.edges2squares = defaultdict(list)
         self.squares2edges = defaultdict(list)
         self.use_squares = use_squares
-
-        # 3-chain
-        # in the code we refer to 3-chain oftently as tchains.
-        self.edges2tchains = defaultdict(set)
-        self.tchains2edges = defaultdict(set)
-
+        self.use_triangles = use_triangles
+        self.use_assortativity = use_assortativity # use_assortativity and use_triangles are mutually exclusive
 
         # constraints
         self.use_jd = use_jd
         self.use_fixed_triangle = use_fixed_triangle # use_triangle and use_fixed_triangle are mutually exclusive,
                                                      # as fixed one is a generation constraint while the other is a convergence constraint.
         self.use_fixed_triangle_range = use_fixed_triangle_range
-        self.use_fixed_f3cc_range = use_fixed_f3cc_range
+        self.use_3P_range = use_3P_range
         self.buffer_triangle = triangle_buffer
-        self.use_triangles = use_triangles
-        self.use_assortativity = use_assortativity # use_assortativity and use_triangles are mutually exclusive
         self.use_mutualdiades = use_mutualdiades
         self.joint_degree = np.zeros(0)
-        self.use_fixed_threechains = use_fixed_threechains
-        self.use_fixed_tclosedpath = use_fixed_tclosedpath
-        self.f3cc_buffer = f3cc_buffer
+        self.use_3P = use_3P
+        self.threeP_buffer = threeP_buffer
         self.use_wl_coloring = use_wl_coloring
 
         # debug
@@ -221,9 +220,13 @@ class MarkovChain:
             keep_record=self.keep_record,
             log_dir=self.log_dir,
             debug=self.debug,
-            use_fixed_threechains=self.use_fixed_threechains,
             use_squares = self.use_squares,
-            use_wl_coloring= self.use_wl_coloring
+            use_3P=self.use_3P,
+            use_3P_range=self.use_3P_range,
+            use_wl_coloring= self.use_wl_coloring,
+            use_fixed_triangle_range=self.use_fixed_triangle_range,
+            triangle_buffer=self.buffer_triangle,
+            threeP_buffer=self.threeP_buffer,
         )
 
         # copy runtime attributes
@@ -239,9 +242,6 @@ class MarkovChain:
         # copy structures used for constraints
         mc_copy.edges2triangles = copy.deepcopy(self.edges2triangles)
         mc_copy.triangles2edges = copy.deepcopy(self.triangles2edges)
-
-        mc_copy.edges2tchains = copy.deepcopy(self.edges2tchains)
-        mc_copy.tchains2edges = copy.deepcopy(self.tchains2edges)
 
         if isinstance(self.joint_degree, np.ndarray):
             mc_copy.joint_degree = self.joint_degree.copy()
@@ -262,24 +262,6 @@ class MarkovChain:
             return 2
         k = self.rng.rvs()
         return int(k)
-
-    def pick_k(self):
-        """
-            Pick k value using powerlaw distribution. The exponent of the powerlaw can be fixed by the
-            gamma argument.
-
-            Return
-            ------
-            k: int
-                number of edges to swap
-        """
-        # minimum k is 2
-        if self.use_wl_coloring >= 0:
-            k=2
-        else:
-            k = np.random.choice(a=self.possible_ks ,p=1/sum(self.k_distrib) * self.k_distrib)
-
-        return k
 
     def find_swap(self, k):
         """ 
@@ -530,30 +512,6 @@ class MarkovChain:
                 tr.add(tuple(sorted((u,v,x))))
         return len(tr)
 
-    def nb_induced_3stars_neighboor(self, local_neighboor, edge_involved):
-        """
-        Compute the number of triangles in which the edges are involved inside a local neighborhood.
-
-        Parameters
-        ----------
-        local_neighboor: dict(set)
-        edge_involved: list(tuples)
-
-        Returns
-        --------
-        nb_triangle: int
-            number of triangles in which the edges are involved inside a local neighborhood
-        """
-        three_stars = set()
-        for (u, v) in edge_involved:
-            cand = local_neighboor[u] ^ local_neighboor[v] #LINVERSE
-            for x in cand:
-                for y in local_neighboor[x]:
-                    if y != u and y!=v:
-                        three_stars.add(tuple(sorted((u,v,x,y))))
-        return len(three_stars)
-
-
     def perform_local_swap(self, local_graph, edge_to_swap, permutation):
         """
         We perform a swap on a local graph.
@@ -676,16 +634,10 @@ class MarkovChain:
         if self.use_fixed_triangle:
             #we do a copy of the sub-graph changed by the swap, i.e. the nodes implied in the swap and their neighboors.
             #we check the delta of the number of triangle which need to be equal to zero
-            #we are allowing to use the old_count for testing purpose (and if you like to wait longer)
-            if self.old_count:
-                local_graph = self.create_partial_local_graph(edge_to_swap, 1)
-                self.perform_local_swap(local_graph, edge_to_swap, permutation)
-                delta_triangle = self.delta_local_triangle(local_graph, edge_to_swap, permutation)
-            else:
-                local_n = self.create_local_neighboorhood(edge_to_swap, 1)
-                delta_triangle -= self.nb_triangle_neighboor(local_n, edge_to_swap)
-                self.perform_neighboor_swap(local_n, edge_to_swap, permutation)
-                delta_triangle += self.nb_triangle_neighboor(local_n, goal_edges)
+            local_n = self.create_local_neighboorhood(edge_to_swap, 1)
+            delta_triangle -= self.nb_triangle_neighboor(local_n, edge_to_swap)
+            self.perform_neighboor_swap(local_n, edge_to_swap, permutation)
+            delta_triangle += self.nb_triangle_neighboor(local_n, goal_edges)
 
             # we can have a flexibility on the number of triangles that can be destroyed or created
             if self.use_fixed_triangle_range!=0:
@@ -696,30 +648,20 @@ class MarkovChain:
                     return False
 
 
-        #using the number of 3-chains as a constraint on generation,
-        #check if the number of 3-chains change
-
-        if self.use_fixed_threechains:
-            local_graph = self.create_partial_local_graph(edge_to_swap, 2)
-            self.perform_local_swap(local_graph, edge_to_swap, permutation)
-            delta_3path = self.delta_local_3path(local_graph, edge_to_swap, permutation)
-            if delta_3path != 0:
-                return False
-
-        #using the number of 3-chains, including triangle, as a constraint on generation,
-        #check if the number of 3-closed-chains change.
-        delta_f3cc = 0
-        if self.use_fixed_tclosedpath:
-            delta_f3cc = self.delta_local_3closedpath(edge_to_swap, permutation)
-            if self.use_fixed_f3cc_range!=0:
-                if abs(self.f3cc_buffer + delta_f3cc) > self.use_fixed_f3cc_range:
+        #using the number of 3-path, including triangle, as a constraint on generation,
+        #check if the number of 3-path change.
+        delta_3P = 0
+        if self.use_3P:
+            delta_3P = self.delta_local_3P(edge_to_swap, permutation)
+            if self.use_3P_range!=0:
+                if abs(self.threeP_buffer + delta_3P) > self.use_3P_range:
                     return False
             else:
-                if delta_f3cc != 0:
+                if delta_3P != 0:
                     return False
 
         self.buffer_triangle += delta_triangle
-        self.f3cc_buffer += delta_f3cc
+        self.threeP_buffer += delta_3P
 
         return True
 
@@ -1100,7 +1042,7 @@ class MarkovChain:
                 destroyed_squares = self.edges2squares[(v,u)].copy()
 
                 for current_square in destroyed_squares:
-                    for edge in self.triangles2edges[current_square]:
+                    for edge in self.squares2edges[current_square]:
                         self.edges2squares[edge].remove(current_square)
                         if len(self.edges2squares[edge]) == 0:
                             del self.edges2squares[edge]
@@ -1135,124 +1077,6 @@ class MarkovChain:
                 for e in sq_edges:
                     self.edges2squares[e].append(sq)
                     self.squares2edges[sq].append(e)
-
-    def update_tchains(self, edge_to_swap, permutation):
-        """
-        Update the sets of 3-chains by looking at each edge swap:
-        - if the initial edge was involved in a 3-chain, remove it
-        - if the goal edge creates new 3-chains, add them
-        """
-        for (u, v), (x,y) in zip(edge_to_swap, permutation):
-            if self.graph.directed:
-                goal_edge = (u, y)
-            else:
-                goal_edge = (u, y) if u < y else (y, u)
-
-            # destroyed chains
-            if (u, v) in self.edges2tchains:
-
-                # get all destroyed triangles
-                destroyed_chains = self.edges2tchains[(u, v)].copy()
-
-                # for each triangle in destroyed, remove it and remove its edges
-                for current_chain in destroyed_chains:
-                    for edge in self.tchains2edges[current_chain]:
-                        self.edges2tchains[edge].remove(current_chain)
-                        if len(self.edges2tchains[edge]) == 0:
-                            del self.edges2tchains[edge]
-                    del self.tchains2edges[current_chain]
-
-                # destroyed triangles for undirected graphs, check other directions of each edge
-                if (not self.graph.directed) and (v, u) in self.edges2tchains:
-                    destroyed_chains = self.edges2tchains[(v, u)].copy()
-
-                    for current_chain in destroyed_chains:
-                        for edge in self.tchains2edges[current_chain]:
-                            # try:
-                            self.edges2tchains[edge].remove(current_chain)
-                            if len(self.edges2tchains[edge]) == 0:
-                                del self.edges2tchains[edge]
-                        del self.tchains2edges[current_chain]
-
-            #created chains
-            created = set()
-            for nu in self.graph.neighbors[u]:
-                if nu == y:
-                    continue
-                else:
-                    for nnu in self.graph.neighbors[nu]:
-                        if nnu == y or nnu == u:
-                            continue
-                        else:
-                            #on a une chaine y, u, nu, nnu
-                            tempchain = (y, u, nu, nnu) if y < nnu else (nnu, nu, u, y)
-                            created.add(tempchain)
-            for ny in self.graph.neighbors[y]:
-                if ny == u:
-                    continue
-                else:
-                    for nny in self.graph.neighbors[ny]:
-                        if nny == u or nny == y:
-                            continue
-                        else:
-                            #on a une chaine y, u, nu, nnu
-                            tempchain = (u, y, ny, nny) if u < nny else (nny, ny, y, u)
-                            created.add(tempchain)
-            for nu in self.graph.neighbors[u]:
-                if nu == y:
-                    continue
-                else:
-                    for ny in self.graph.neighbors[y]:
-                        if ny == u or nu == ny:
-                            continue
-                        else:
-                            tempchain = (ny, y, u, nu) if ny < nu else (nu, u, y, ny)
-                            created.add(tempchain)
-
-            for current_chain in created:
-                a, b, c, d = current_chain
-                for e in ((a, b), (b, a), (b, c), (c, b), (c, d), (d, c)):
-                    self.edges2tchains[e].add(current_chain)
-                    self.tchains2edges[current_chain].add(e)
-
-    def init_tchain_undirected(self):
-
-        """
-            Enumerate and store all 3chain found in the graph.
-            For undirected graphs:
-
-               | we store each 3chain in a set of tuplet ((u,v,w,x)) where \
-               | u, v, w and x are the node, with u < x, and we store each link\
-               | involved in the triangle in edges2tchains (pointing to the 3chain tuplet)\
-
-        """
-
-        for u in self.graph.neighbors:
-            nu = self.graph.neighbors[u]
-
-            for v in nu:
-                nv = self.graph.neighbors[v]
-                for w in nv:
-                    if w == u:
-                        continue  # avoid loop
-                    nw = self.graph.neighbors[w]
-                    for x in nw:
-                        if x == v or u >= x:
-                            continue  # éviter loop and symetric chains
-                        chain = (u, v, w, x)
-                        self.edges2tchains[(u, v)].add(chain)
-                        self.edges2tchains[(v, u)].add(chain)
-                        self.edges2tchains[(v, w)].add(chain)
-                        self.edges2tchains[(w, v)].add(chain)
-                        self.edges2tchains[(w, x)].add(chain)
-                        self.edges2tchains[(x, w)].add(chain)
-
-                        self.tchains2edges[chain].add((u, v))
-                        self.tchains2edges[chain].add((v, u))
-                        self.tchains2edges[chain].add((v, w))
-                        self.tchains2edges[chain].add((w, v))
-                        self.tchains2edges[chain].add((w, x))
-                        self.tchains2edges[chain].add((x, w))
 
     def init_joint_degree(self):
         """ Initialize the joint degree matrix.
@@ -1444,87 +1268,7 @@ class MarkovChain:
 
         return delta
 
-    def delta_local_3path(self, local_graph, edge_to_swap, permutation):
-        """
-        Calcul the delta of the number of 3-path before and after a permutation
-        on a local graph.
-
-        Parameters
-        ----------
-        local_graph : Graph
-           The local graph, we assess that the swap has been performed
-        edge_to_swap : list of tuple
-           List of edges to swap
-        permutation : list of tuple
-            Permutation of the edges to swap
-
-        Returns
-        -------
-        delta_3path : int
-            The net difference between the number of 3-path before and after the swap.
-
-        """
-        delta = 0
-        destroyed_chain_set = set()
-        created = set()
-        for (u, v), (x, y) in zip(edge_to_swap, permutation):
-            e_old = (min(u, v), max(u, v))
-
-            #destroyed
-            if (u, v) in self.edges2tchains:
-                destroyed_chains = self.edges2tchains[(u, v)].copy()
-                for tchain in destroyed_chains:
-                    destroyed_chain_set.add(tchain)
-
-            if (not self.graph.directed) and (v, u) in self.edges2tchains:
-                destroyed_tchains = self.edges2tchains[(v, u)].copy()
-                for tchain in destroyed_tchains:
-                    destroyed_chain_set.add(tchain)
-
-            # Created : énumération dans local_graph (déjà modifié par perform_local_swap)
-
-
-            # Cas 1 : {u,y} est l'arête du milieu → a-u-y-b
-            for a in local_graph.neighbors[u]:
-                if a == y:
-                    continue
-                else:
-                    for b in local_graph.neighbors[y]:
-                        if b == u or b == a:
-                            continue
-                        else:
-                            chain = (a, u, y, b) if a < b else (b, y, u, a)
-                            created.add(chain)
-            # Cas 2 : u est une extrémité → u-y-a-b
-            for a in local_graph.neighbors[y]:
-                if a == u:
-                    continue
-                else:
-                    for b in local_graph.neighbors[a]:
-                        if b == y or b == u:
-                            continue
-                        else:
-                            chain = (u, y, a, b) if u < b else (b, a, y, u)
-                            created.add(chain)
-
-            # Cas 3 : y est une extrémité → y-u-a-b
-            for a in local_graph.neighbors[u]:
-                if a == y:
-                    continue
-                else:
-                    for b in local_graph.neighbors[a]:
-                        if b == u or b == y:
-                            continue
-                        else:
-                            chain = (y, u, a, b) if y < b else (b, a, u, y)
-                            created.add(chain)
-
-        delta += len(created)
-        delta -= len(destroyed_chain_set)
-
-        return delta
-
-    def delta_local_3closedpath(self, edge_to_swap, permutation):
+    def delta_local_3P(self, edge_to_swap, permutation):
         delta = 0
         for (u, v), (x, y) in zip(edge_to_swap, permutation):
             destroyed = (len(self.graph.neighbors[u]) - 1) * (len(self.graph.neighbors[v]) - 1)
@@ -1595,8 +1339,6 @@ class MarkovChain:
         if self.use_fixed_triangle or self.use_triangles:
             self.count_triangles()
             self.initial_trianglenumber = len(self.triangles2edges)
-        if self.use_fixed_threechains:
-            self.init_tchain_undirected()
         if self.use_wl_coloring >= 0:
             self.init_colored_subgraphs()
 
@@ -1651,8 +1393,6 @@ class MarkovChain:
                     self.update_assortativity(edge_to_swap, permutation)
                 if self.use_triangles:
                     self.update_triangles(edge_to_swap, permutation)
-                if self.use_fixed_threechains:
-                    self.update_tchains(edge_to_swap, permutation)
                 if self.use_squares:
                     self.update_squares(edge_to_swap, permutation)
 
@@ -1680,8 +1420,6 @@ class MarkovChain:
                 window.append(len(self.triangles2edges))
             elif self.use_squares:
                 window.append(len(self.squares2edges))
-            #elif self.use_fixed_threechains:
-            #    window.append(len(self.tchains2edges))
 
         # store accept rate and refusal rate
         self.accept_rate = accept_rate
