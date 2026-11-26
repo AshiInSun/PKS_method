@@ -32,10 +32,14 @@ def run(dataset, directed, gamma, use_jd, use_fixed_triangle, use_triangles, use
         graph.read_ssv(dataset)
 
     if wl_coloring > 0:
-        if read_gml:
-            graph.node_coloring = nx.weisfeiler_lehman_subgraph_hashes(nx.read_gml(dataset, label="id"), iterations=wl_coloring)
-        else :
-            graph.node_coloring = nx.weisfeiler_lehman_subgraph_hashes(nx.read_edgelist(dataset, nodetype=int), iterations=wl_coloring)
+
+        G_nx = nx.Graph()
+        G_nx.add_nodes_from(graph.neighbors.keys())  # garde les nœuds isolés
+        G_nx.add_edges_from(graph.unique_edges)
+
+        graph.node_coloring = nx.weisfeiler_lehman_subgraph_hashes(
+            G_nx, iterations=max(wl_coloring, 1))
+
         if verbose :
 
             set_wl = set()
@@ -44,6 +48,7 @@ def run(dataset, directed, gamma, use_jd, use_fixed_triangle, use_triangles, use
             print("Node coloring computed using Weisfeiler-Lehman algorithm :", set_wl)
             print("Number of colors :", len(set_wl))
     elif wl_coloring == 0:
+
         if read_gml:
             graph.node_coloring = nx.weisfeiler_lehman_subgraph_hashes(nx.read_gml(dataset, label="id"),
                                                                        iterations=1)
@@ -58,9 +63,6 @@ def run(dataset, directed, gamma, use_jd, use_fixed_triangle, use_triangles, use
             print("Node coloring computed using Weisfeiler-Lehman algorithm :", set_wl)
             print("Number of colors :", len(set_wl))
         for node in graph.node_coloring:
-            #immondice de code, mais c'est pour des tests. Si wl coloring = 0 de toute façon,
-            #c'est le configuration model et on devrait pas avoir ces contraintes..
-
             graph.node_coloring[node][-1] = 0
 
 
@@ -207,6 +209,14 @@ def main():
 
     if (args.triangles and args.fixed_triangle):
         print("Error: cannot use triangle count for convergence when triangles are fixed as a constraint. Use -a for assortativity instead. Exiting...")
+        sys.exit()
+
+    if args.assortativity and args.wl_coloring >= 1:
+        print("Error: assortativity is constant with WL coloring. Use -t or -s.")
+        sys.exit()
+
+    if args.directed and args.wl_coloring >= 1:
+        print("Error: the NeSt model is implemented only for non-directed graphs")
         sys.exit()
 
     if args.dataset is None or args.output is None:

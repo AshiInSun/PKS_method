@@ -113,7 +113,7 @@ class MarkovChain:
             use_squares: bool
                 if True, follow convergence by following the number of squares
             use_wl_coloring: int
-                if True, edge swaps will follow the NeSt model.
+                if a positive number, edge swaps will follow the NeSt model.
 
         """
         self.color_keys = None
@@ -391,57 +391,6 @@ class MarkovChain:
 
         return edge_to_swap, permutation, _edge_to_swap
 
-    def create_partial_local_graph(self, edges, frontier):
-        """
-        Create a local graph containing the edges involved in the swap,
-        their neighboor to the frontier degree.
-        frontier = 0 return a graph with only the edges, = 1 their neighboor and
-        edges between them etc...
-
-        Parameters
-        ----------
-        frontier : int
-        edges : list of tuple
-            List of edges involved in the swap
-
-        Returns
-        -------
-        local_graph : Graph
-            a local copy
-        """
-        nodes = set()
-        for u, v in edges:
-            nodes.add(u)
-            nodes.add(v)
-
-        for _ in range(frontier):
-            for node in list(nodes):
-                nodes.update(self.graph.neighbors[node])
-
-        local_graph = Graph(directed=self.graph.directed)
-
-        for u in nodes:
-            for v in self.graph.neighbors[u]:
-                if v not in nodes:
-                    continue
-
-                if self.graph.directed:
-                    local_graph.neighbors[u].append(v)
-                    local_graph.edges[(u, v)] = len(local_graph.neighbors[u]) - 1
-
-                else:
-                    if (u, v) not in local_graph.edges:
-                        local_graph.neighbors[u].append(v)
-                        local_graph.edges[(u, v)] = len(local_graph.neighbors[u]) - 1
-
-                        local_graph.neighbors[v].append(u)
-                        local_graph.edges[(v, u)] = len(local_graph.neighbors[v]) - 1
-
-        local_graph.N = len(nodes)
-        local_graph.M = -1
-
-        return local_graph
-
     def create_local_neighboorhood(self, edges, frontier):
         """
         Create a local neighboorhood containing the edges involved in the swap,
@@ -512,42 +461,6 @@ class MarkovChain:
                 tr.add(tuple(sorted((u,v,x))))
         return len(tr)
 
-    def perform_local_swap(self, local_graph, edge_to_swap, permutation):
-        """
-        We perform a swap on a local graph.
-
-        Parameters
-        ----------
-        local_graph : Graph
-            The local graph to modify
-        edge_to_swap : list of tuple
-            List of edges to swap
-        permutation : list of tuple
-            A permutation of the edges to swap
-        """
-        for (u, v), (x, y) in zip(edge_to_swap, permutation):
-
-            if local_graph.directed:
-                v_idx, u_idx, v_out_idx, u_in_idx = local_graph.edges[(u, v)]
-                y_idx, x_idx, y_out_idx, x_in_idx = local_graph.edges[(x, y)]
-                local_graph.out_neighbors[u][v_out_idx] = y
-                local_graph.in_neighbors[y][x_in_idx] = u
-
-                local_graph.edges[(u, y)] = (v_idx, x_idx, v_out_idx, x_in_idx)
-            else:
-                v_idx = local_graph.edges[(u, v)]
-                x_idx = local_graph.edges[(y, x)]
-
-                local_graph.edges[(u, y)] = v_idx
-                local_graph.edges[(y, u)] = x_idx
-
-            local_graph.neighbors[u][v_idx] = y
-            local_graph.neighbors[y][x_idx] = u
-        for (u, v) in edge_to_swap:
-            del local_graph.edges[(u,v)]
-            if not local_graph.directed:
-                del local_graph.edges[(v,u)]
-
     def check_swap(self, edge_to_swap, permutation):
         """
             Verify constraints to see if swap can be accepted or not
@@ -609,11 +522,6 @@ class MarkovChain:
 
             if jd_changed:
                 return False
-            #if not (updated_jd1 == self.joint_degree).all():
-            #    return False, None
-            #else:
-            #    for key in updated_jd2:
-            #        assert updated_jd2[key] == 0
         else:
             updated_jd1 = None
 
@@ -634,7 +542,7 @@ class MarkovChain:
         if self.use_fixed_triangle:
             #we do a copy of the sub-graph changed by the swap, i.e. the nodes implied in the swap and their neighboors.
             #we check the delta of the number of triangle which need to be equal to zero
-            local_n = self.create_local_neighboorhood(edge_to_swap, 1)
+            local_n = self.create_local_neighboorhood(edge_to_swap, 0)
             delta_triangle -= self.nb_triangle_neighboor(local_n, edge_to_swap)
             self.perform_neighboor_swap(local_n, edge_to_swap, permutation)
             delta_triangle += self.nb_triangle_neighboor(local_n, goal_edges)
@@ -1218,55 +1126,6 @@ class MarkovChain:
             updated_joint_degree[max(deg_u, deg_y), min(deg_u, deg_y)] += 1#/2
 
         return updated_joint_degree
-
-    def delta_local_triangle(self, local_graph, edge_to_swap, permutation):
-        """
-        Calcul the delta of the number of triangle before and after a permutation
-        on a local graph.
-
-        Parameters
-        ----------
-        local_graph : Graph
-           The local graph, we assess that the swap has been performed
-        edge_to_swap : list of tuple
-           List of edges to swap
-        permutation : list of tuple
-            Permutation of the edges to swap
-
-        Returns
-        -------
-        delta_triangle : int
-            The net difference between the number of triangle before and after the swap.
-        """
-        delta = 0
-        destroyed_triangles_set = set()
-        created = set()
-
-        for (u, v), (x,y) in zip(edge_to_swap, permutation):
-
-            #destroyed triangles
-            if (u, v) in self.edges2triangles:
-                destroyed_triangles = self.edges2triangles[(u, v)].copy()
-                for triangle in destroyed_triangles:
-                    destroyed_triangles_set.add(triangle)
-
-            if (not self.graph.directed) and (v, u) in self.edges2triangles:
-                destroyed_triangles = self.edges2triangles[(v,u)].copy()
-                for triangle in destroyed_triangles:
-                    destroyed_triangles_set.add(triangle)
-
-
-            #created triangles
-            for neigh in local_graph.neighbors[u]:
-                if neigh == y:
-                    continue
-                if (neigh, y) in local_graph.edges or (y, neigh) in local_graph.edges:
-                    current_triangle = tuple(sorted((u, y, neigh)))
-                    created.add(current_triangle)
-        delta += len(created)
-        delta -= len(destroyed_triangles_set)
-
-        return delta
 
     def delta_local_3P(self, edge_to_swap, permutation):
         delta = 0

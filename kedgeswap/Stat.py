@@ -120,6 +120,8 @@ class Stat():
                               use_3P=self.mc.use_3P, use_squares=self.mc.use_squares, use_3P_range=self.mc.use_3P_range,
                               use_wl_coloring=self.mc.use_wl_coloring)
         burn_in.run()
+        self.mc.buffer_triangle = burn_in.buffer_triangle
+        self.mc.threeP_buffer = burn_in.threeP_buffer
         
         # estimate the acceptation rate of the Markov Chain
         burn_in_rate = burn_in.accept_rate / (burn_in.accept_rate + burn_in.refusal_rate)
