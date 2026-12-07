@@ -1,0 +1,57 @@
+Reading graph...
+Initializing markov chain
+Starting Markov Chain convergence...
+eta estimation parameters: N_swap 86000, C 10, T 500, u 1, alpha 0.04
+burn in...
+defaultdict(<class 'int'>, {2: 2388, 3: 133, 4: 17, 5: 4})
+defaultdict(<class 'int'>, {2: 50810, 3: 15726, 31: 10, 4: 6637, 8: 880, 13: 179, 7: 1165, 5: 3376, 6: 1956, 59: 2, 40: 8, 14: 143, 9: 541, 39: 7, 11: 300, 15: 118, 12: 271, 29: 21, 42: 8, 10: 466, 17: 93, 23: 33, 21: 41, 43: 9, 19: 80, 18: 78, 80: 1, 20: 66, 22: 36, 75: 6, 32: 10, 62: 2, 49: 6, 41: 8, 28: 22, 26: 33, 24: 29, 37: 11, 56: 2, 30: 17, 16: 88, 27: 17, 85: 1, 36: 13, 50: 3, 79: 5, 53: 4, 25: 23, 55: 2, 57: 1, 44: 10, 35: 10, 34: 8, 71: 2, 76: 2, 33: 13, 38: 4, 54: 1, 66: 2, 47: 5, 68: 2, 46: 6, 60: 4, 83: 1, 78: 2, 45: 6, 74: 1, 48: 3, 72: 1, 52: 3, 67: 2, 64: 1, 73: 2, 58: 1, 81: 1, 69: 1})
+Burn In : acceptation/refusals by k : 0.02955813953488372
+0.02955813953488372
+measuring sampling gap...
+considering eta 2910...
+eta 2910 accepted (d_eta=0 <= u=1)
+trying eta=eta/2...
+considering eta 1455...
+eta 1455 accepted (d_eta=1 <= u=1)
+trying eta=eta/2...
+considering eta 727...
+eta 727 refused (d_eta=6 <= u=1), using eta=1455.
+running markov chain and checking convergence...
+test statistic : -0.4684379793626355,
+ Markov chain is stationnary if test statistic < -2.58187068662019
+test statistic : -2.76013468800695,
+ Markov chain is stationnary if test statistic < -2.5819771559181364
+Convergence : acceptation by k
+(2: 67), (3: 2), 
+Convergence : refusal by k
+(2: 1735), (7: 36), (3: 562), (5: 122), (4: 210), (6: 61), (8: 27), (11: 11), (10: 12), (27: 2), (9: 24), (67: 1), (22: 1), (12: 5), (19: 2), (21: 1), (13: 8), (15: 3), (50: 1), (17: 2), (24: 2), (25: 2), (18: 2), (23: 2), (14: 3), (35: 1), (20: 1), (16: 1), (46: 1), 
+eta estimation took 179.5514121055603 seconds
+convergence took 0.1541905403137207 seconds
+Writing 50 graph samples...
+  0% (0 of 50) |                         | Elapsed Time: 0:00:00 ETA:  --:--:--
+  2% (1 of 50) |                         | Elapsed Time: 0:00:00 ETA:   0:00:02
+  6% (3 of 50) |#                        | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 10% (5 of 50) |##                       | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 14% (7 of 50) |###                      | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 18% (9 of 50) |####                     | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 22% (11 of 50) |#####                   | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 26% (13 of 50) |######                  | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 30% (15 of 50) |#######                 | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 34% (17 of 50) |########                | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 38% (19 of 50) |#########               | Elapsed Time: 0:00:00 ETA:   0:00:01
+ 42% (21 of 50) |##########              | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 46% (23 of 50) |###########             | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 50% (25 of 50) |############            | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 54% (27 of 50) |############            | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 58% (29 of 50) |#############           | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 62% (31 of 50) |##############          | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 66% (33 of 50) |###############         | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 70% (35 of 50) |################        | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 74% (37 of 50) |#################       | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 78% (39 of 50) |##################      | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 82% (41 of 50) |###################     | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 86% (43 of 50) |####################    | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 90% (45 of 50) |#####################   | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 94% (47 of 50) |######################  | Elapsed Time: 0:00:01 ETA:   0:00:00
+ 98% (49 of 50) |####################### | Elapsed Time: 0:00:01 ETA:   0:00:00
+100% (50 of 50) |########################| Elapsed Time: 0:00:01 Time:  0:00:01

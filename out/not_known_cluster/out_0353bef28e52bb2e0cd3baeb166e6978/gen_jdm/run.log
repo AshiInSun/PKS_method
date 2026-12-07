@@ -1,0 +1,56 @@
+Reading graph...
+Initializing markov chain
+Starting Markov Chain convergence...
+eta estimation parameters: N_swap 17000, C 10, T 500, u 1, alpha 0.04
+burn in...
+defaultdict(<class 'int'>, {2: 943, 3: 66, 4: 4, 5: 1, 6: 1})
+defaultdict(<class 'int'>, {2: 9619, 3: 3052, 5: 688, 7: 262, 13: 39, 9: 111, 4: 1380, 10: 70, 6: 405, 12: 52, 8: 167, 11: 65, 14: 25, 15: 28, 16: 22})
+Burn In : acceptation/refusals by k : 0.05970588235294118
+0.05970588235294118
+measuring sampling gap...
+considering eta 285...
+eta 285 accepted (d_eta=0 <= u=1)
+trying eta=eta/2...
+considering eta 142...
+eta 142 accepted (d_eta=1 <= u=1)
+trying eta=eta/2...
+considering eta 71...
+eta 71 refused (d_eta=10 <= u=1), using eta=142.
+running markov chain and checking convergence...
+Warning, dfgls doesn't have enough unique observations to compute.
+test statistic : -2.2154703428316,
+ Markov chain is stationnary if test statistic < -2.7050595179594223
+test statistic : -0.015381919959623411,
+ Markov chain is stationnary if test statistic < -2.7050595179594223
+Warning, dfgls doesn't have enough unique observations to compute.
+test statistic : -0.6681062820116866,
+ Markov chain is stationnary if test statistic < -2.707867374670009
+Warning, dfgls doesn't have enough unique observations to compute.
+Warning, dfgls doesn't have enough unique observations to compute.
+Warning, dfgls doesn't have enough unique observations to compute.
+test statistic : 0.6555973230369343,
+ Markov chain is stationnary if test statistic < -2.7050595179594223
+Warning, dfgls doesn't have enough unique observations to compute.
+test statistic : -1.7309703993133658,
+ Markov chain is stationnary if test statistic < -2.7050595179594223
+test statistic : -0.914507745101605,
+ Markov chain is stationnary if test statistic < -2.7050595179594223
+test statistic : -0.46782415858935206,
+ Markov chain is stationnary if test statistic < -2.7050595179594223
+test statistic : -3.4835858447133563,
+ Markov chain is stationnary if test statistic < -2.706918723834568
+Convergence : acceptation by k
+(2: 105), (3: 9), (4: 1), 
+Convergence : refusal by k
+(2: 1101), (8: 16), (3: 360), (9: 13), (4: 162), (5: 96), (6: 59), (7: 25), (11: 8), (16: 1), (13: 5), (10: 10), (14: 5), (12: 8), (15: 4), 
+eta estimation took 25.32607388496399 seconds
+convergence took 0.17716288566589355 seconds
+Writing 50 graph samples...
+  0% (0 of 50) |                         | Elapsed Time: 0:00:00 ETA:  --:--:--
+ 16% (8 of 50) |####                     | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 32% (16 of 50) |#######                 | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 48% (24 of 50) |###########             | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 64% (32 of 50) |###############         | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 80% (40 of 50) |###################     | Elapsed Time: 0:00:00 ETA:   0:00:00
+ 98% (49 of 50) |####################### | Elapsed Time: 0:00:00 ETA:   0:00:00
+100% (50 of 50) |########################| Elapsed Time: 0:00:00 Time:  0:00:00
