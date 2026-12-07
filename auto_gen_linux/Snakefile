@@ -84,7 +84,7 @@ rule generate_no_constraint:
     log:
         "out/{cluster}/{out_dir}/gen_no_constraint/run.log"
     shell:
-        "timeout 3600 python -u -m kedgeswap.main "
+        "python -u -m kedgeswap.main "
         "-f {input.graph} "
         "{params.graph_flag} "
         "-o out/{wildcards.cluster}/{wildcards.out_dir}/gen_no_constraint/g "
@@ -107,7 +107,7 @@ rule generate_jdm:
     log:
         "out/{cluster}/{out_dir}/gen_jdm/run.log"
     shell:
-        "timeout 3600 python -u -m kedgeswap.main "
+        "python -u -m kedgeswap.main "
         "-f {input.graph} "
         "{params.graph_flag} "
         "-o out/{wildcards.cluster}/{wildcards.out_dir}/gen_jdm/g "
@@ -130,7 +130,7 @@ rule generate_f3ccr1:
     log:
         "out/{cluster}/{out_dir}/gen_f3ccr1/run.log"
     shell:
-        "timeout 3600 python -u -m kedgeswap.main "
+        "python -u -m kedgeswap.main "
         "-f {input.graph} "
         "{params.graph_flag} "
         "-o out/{wildcards.cluster}/{wildcards.out_dir}/gen_f3ccr1/g "
