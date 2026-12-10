@@ -28,6 +28,9 @@ for cluster_dir in sorted(Path(OUT_DIR).glob("*_cluster")):
             targets.append(
                 f"{RESULTS_DIR}/{cluster_dir.name}/{graph_name}/edge_girth.json"
             )
+            targets.append(
+                f"{RESULTS_DIR}/{cluster_dir.name}/{graph_name}/edge_girth.png"
+            )
 # ------------------------------------------------
 # Rule all
 # ------------------------------------------------
@@ -80,15 +83,20 @@ rule edge_girth:
         run_dir = f"{OUT_DIR}/{{cluster}}/out_{{graph}}"
     output:
         json=f"{RESULTS_DIR}/{{cluster}}/{{graph}}/edge_girth.json",
-        png=f"{RESULTS_DIR}/{{cluster}}/{{graph}}/edge_girth.png"
     shell:
         """
         python edge_girth_analysis.py {input.graph} \
             --run-dir {input.run_dir} \
-            -o {output.json} \
-            --plot {output.png}
+            -o {output.json}
         """
 
+rule plot_edge_girth:
+    input:
+        "../results/{cluster}/{graph}/edge_girth.json",
+    output:
+        "../results/{cluster}/{graph}/edge_girth.png",
+    shell:
+        "python plot_edge_girth.py {input} -o {output}"
 # ------------------------------------------------
 # Figures / analysis
 # ------------------------------------------------
